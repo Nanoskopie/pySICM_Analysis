@@ -1121,6 +1121,7 @@ class Controller:
                 if not self.data_manager.filename_exists(dialog_input):
                     self.main_window.display_status_bar_message("Filename changed to: %s" % dialog_input)
                     self.data_manager.rename_data_key(key=self.current_selection, new_key=dialog_input)
+                    self.view_manager.rename_view(key=self.current_selection, new_key=dialog_input)
                     self.main_window.change_item_name(dialog_input)
                     # important: set current selection to new name to prevent null pointer exception when
                     # performing manipulations without clicking on the selected item again
