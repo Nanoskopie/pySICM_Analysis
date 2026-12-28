@@ -166,6 +166,10 @@ class ViewManager:
         """
         self.views[key] = View()
 
+    def rename_view(self, key: str, new_key: str):
+        """Keep the existing view and its settings under the new file name."""
+        self.views[new_key] = self.views.pop(key)
+
     def copy_view(self, key: str, new_key: str):
         """Copies the view object of key.
 
